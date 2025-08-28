@@ -51,7 +51,7 @@ export const initialValue = {
 
 export default function EditorPage() {
   const [editorState, setEditorState] = useState<SerializedEditorState>(initialValue)
-  const [editorText, setEditorText] = useState<string>("")
+  const [editorText, setEditorText] = useState<string>(initialText)
 
   return (
     <div className="flex items-center justify-left min-h-screen w-screen bg-gray-900">
@@ -61,12 +61,13 @@ export default function EditorPage() {
         <Editor
           editorSerializedState={editorState}
           onSerializedChange={(value) => setEditorState(value)}
+          setEditorText = {setEditorText}
         />
       </div>
 
       {/* markdown preview */}
       <div className="h-screen w-full max-w-[50%] overflow-y-auto border shadow p-6 bg-background">
-        <MarkdownPreview />
+        <MarkdownPreview content = {editorText}/>
       </div>
     </div>
   )

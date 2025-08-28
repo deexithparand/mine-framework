@@ -28,11 +28,13 @@ const editorConfig: InitialConfigType = {
 export function Editor({
   editorState,
   editorSerializedState,
+  setEditorText,
   onChange,
   onSerializedChange,
 }: {
   editorState?: EditorState
   editorSerializedState?: SerializedEditorState
+  setEditorText?: (text: string) => void
   onChange?: (editorState: EditorState) => void
   onSerializedChange?: (editorSerializedState: SerializedEditorState) => void
 }) {
@@ -61,6 +63,7 @@ export function Editor({
               editorState.read(() => {
                 const plainText = $getRoot().getTextContent()
                 console.log("Editor text:", plainText)
+                setEditorText?.(plainText)
                 // you can now store plainText in state or send it to backend
               })
             }}
